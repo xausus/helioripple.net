@@ -1,0 +1,11 @@
+<div class="image-gallery">
+  {{ range .Params }}
+    {{ $image := resources.Get . }}
+    {{ if $image }}
+      {{ $resized := $image.Resize "800x" }}
+      <img src="{{ $resized.RelPermalink }}" alt="" loading="lazy">
+    {{ else }}
+      <img src="{{ . }}" alt="" loading="lazy">
+    {{ end }}
+  {{ end }}
+</div>
